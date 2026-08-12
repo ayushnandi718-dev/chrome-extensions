@@ -1,0 +1,17 @@
+<link rel="stylesheet" type="text/css" href="popup.css" />
+<script type="module" src="popup.js"></script>
+
+<div class="container">
+    <div class="header">
+        <img id="videoThumb" class="video-thumb" alt="" />
+        <div class="video-info">
+            <div class="title" id="videoTitle">YT-BOOKMARK</div>
+            <div class="header-actions">
+                <button id="exportBtn" title="Export bookmarks as JSON">Export</button>
+                <button id="importBtn" title="Import bookmarks from JSON">Import</button>
+                <input type="file" id="importFile" accept=".json,application/json" hidden />
+            </div>
+        </div>
+    </div>
+    <div class="bookmarks" id="bookmarks"></div>
+</div>

@@ -1,0 +1,61 @@
+{
+    "name": "YOUTUBE BOOKMARK",
+    "version": "0.3.0",
+    "description": "A cross-browser extension that allows users to bookmark YouTube videos and manage their bookmarks.",
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "yt-bookmark@example.com",
+            "strict_min_version": "121.0"
+        }
+    },
+    "permissions": ["storage", "tabs"],
+    "host_permissions": [
+        "https://*.youtube.com/*",
+        "https://i.ytimg.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": ["https://*.youtube.com/*"],
+            "js": ["contentScript.js"]
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "assets/bookmark.png",
+                "assets/play.png",
+                "assets/delete.png",
+                "assets/edit.png",
+                "assets/save.png"
+            ],
+            "matches": ["https://*.youtube.com/*"]
+        }
+    ],
+    "commands": {
+        "bookmark-current-timestamp": {
+            "suggested_key": {
+                "default": "Ctrl+Shift+B",
+                "mac": "Command+Shift+B"
+            },
+            "description": "Bookmark the current timestamp"
+        }
+    },
+    "action": {
+        "default_icon": {
+            "16": "assets/ext-icon.png",
+            "24": "assets/ext-icon.png",
+            "32": "assets/ext-icon.png"
+        },
+        "default_title": "My YT Bookmarks",
+        "default_popup": "popup.html"
+    },
+    "icons": {
+        "16": "assets/ext-icon.png",
+        "48": "assets/ext-icon.png",
+        "128": "assets/ext-icon.png"
+    },
+    "manifest_version": 3
+}

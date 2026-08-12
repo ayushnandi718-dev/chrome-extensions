@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="head">
+    <img src="assets/ext-icon-32.png" alt="" class="logo" />
+    <div class="head-txt">
+      <h1>Study Buddy</h1>
+      <span id="headCount" class="head-count"></span>
+    </div>
+    <button id="settingsBtn" class="btn btn-icon" title="Settings">
+      <svg viewBox="0 0 24 24" class="ic"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="helpBtn" class="btn btn-icon" title="How to use Study Buddy">?</button>
+  </header>
+
+  <div class="searchbar">
+    <svg viewBox="0 0 24 24" class="ic search-ic"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="text" placeholder="Search Study Buddy..." autocomplete="off" spellcheck="false" />
+    <button id="searchClear" class="clear hidden" title="Clear">&times;</button>
+  </div>
+
+  <nav class="nav">
+    <button class="nav-btn active" data-view="overview">
+      <span class="nav-ic">O</span>Overview
+    </button>
+    <button class="nav-btn" data-view="projects">
+      <span class="nav-ic">P</span>Projects
+    </button>
+    <button class="nav-btn" data-view="flashcards">
+      <span class="nav-ic">F</span>Flashcards<span id="dueBadge" class="badge hidden"></span>
+    </button>
+    <button class="nav-btn" data-view="reading">
+      <span class="nav-ic">R</span>Reading List<span id="readBadge" class="badge hidden"></span>
+    </button>
+    <button class="nav-btn" data-view="citations">
+      <span class="nav-ic">C</span>Citations
+    </button>
+  </nav>
+
+  <main id="main">
+    <section id="view-overview" class="view active"></section>
+    <section id="view-projects" class="view"></section>
+    <section id="view-flashcards" class="view"></section>
+    <section id="view-reading" class="view"></section>
+    <section id="view-citations" class="view"></section>
+    <section id="view-settings" class="view"></section>
+    <section id="view-help" class="view"></section>
+    <section id="view-project" class="view"></section>
+    <section id="view-review" class="view"></section>
+    <section id="view-search" class="view"></section>
+  </main>
+
+  <footer class="foot">
+    <span id="footTip">Right-click any page &rarr; Study Buddy</span>
+  </footer>
+
+  <input type="file" id="importFile" accept="application/json,.json" class="hidden" />
+
+  <div id="toast" class="toast"></div>
+  <script src="storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
