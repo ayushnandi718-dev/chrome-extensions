@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build intermediates (dist/ at each extension root is committed - it is the loadable build)
+dist-app/
+dist-lib/
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

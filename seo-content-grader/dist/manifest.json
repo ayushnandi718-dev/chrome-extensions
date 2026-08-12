@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "SEO Content Grader",
+  "version": "0.1.0",
+  "description": "Sidebar SEO and content analyzer: actionable score, keyword, readability, technical checks, and AI-assisted recommendations for the page you're viewing.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "activeTab", "sidePanel", "contextMenus", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/index.html",
+    "default_title": "SEO Content Grader",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidebar/index.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "commands": {
+    "toggle-sidebar": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+L",
+        "mac": "MacCtrl+Shift+L"
+      },
+      "description": "Open the SEO Content Grader sidebar"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["sidebar/index.html", "icons/*"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "seo-content-grader@local.dev",
+      "strict_min_version": "121.0"
+    }
+  }
+}
