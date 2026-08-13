@@ -5,6 +5,7 @@ A collection of **Manifest V3** browser extensions built by [Ayush Nandi](https:
 | Extension | What it does | Stack |
 | --- | --- | --- |
 | [seo-content-grader](./seo-content-grader) | SEO & content analyzer sidebar with AI assistant | React + TypeScript + Vite + Tailwind |
+| [webdna](./webdna) | Reverse-engineer any website into an AI-ready development blueprint & prompt | React + TypeScript + Vite + Tailwind |
 | [study-buddy](./study-buddy) | Research workspace for students: citations, flashcards, highlights, notes | Vanilla JS (MV3) |
 | [youtube-bookmarker](./youtube-bookmarker) | Bookmark, edit, and jump between timestamps on any YouTube video | Vanilla JS (MV3) |
 
@@ -25,6 +26,20 @@ A production-ready SEO analyzer that lives in your browser's side panel. It scor
 - **AI Assistant** — bring your own key/provider: OpenAI, Anthropic, Ollama (local), OpenCode (local), or any OpenAI-compatible endpoint (OpenRouter, Groq, LM Studio…)
 - **Setup Guide** inside Settings with step-by-step instructions for every provider
 - Light / Dark / System theme, local-first by default, API keys stored only in `chrome.storage.local`
+
+> `dist/` is the ready-to-load build. `npm install && npm run build` regenerates it from `src/`.
+
+### 🧬 WebDNA
+
+Reverse-engineer any website into an **AI-ready development blueprint** and implementation prompt — no servers, no API keys, everything runs locally in your browser.
+
+**Features**
+- **Three analysis modes** — Quick (structure + design system), Deep (adds assets, interactions, animations, tech detection and responsive probing at tablet/mobile widths), Pixel (deep plus a second full visual pass)
+- **Blueprint** — collapsible sections: design system (colors, typography, spacing, radius, shadows, fonts), layout, component tree, responsive behavior, assets, interactions, animations, detected technologies
+- **AI prompts** — generate a markdown implementation prompt for Cursor, OpenCode, Claude Code, Lovable, Bolt, Replit, v0, or a generic agent, in 5 modes (exact recreation, inspired version, production SaaS, landing page, dashboard); preview, edit, copy, download, save
+- **Compare** — match a saved analysis against your current page for a visual-similarity score, per-section scores, a diff list, and a "fix prompt"
+- **History** — rename, duplicate, delete, reopen, clear
+- **Privacy-first** — analyzes only publicly visible content; never passwords, tokens, or form data; `Ctrl/⌘ Shift D` opens the side panel
 
 > `dist/` is the ready-to-load build. `npm install && npm run build` regenerates it from `src/`.
 
